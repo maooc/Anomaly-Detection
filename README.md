@@ -31,6 +31,28 @@ anomaly-detection/
 
 ---
 
+## Quick Start with Docker (Recommended)
+
+Use Docker to run the entire pipeline with a single command, no local Python setup required!
+
+```bash
+# Build image and run full pipeline (generate data + detect anomalies)
+docker compose up --build
+
+# Or use Docker directly
+docker build -t anomaly-detection .
+docker run -v ./data:/app/data -v ./outputs:/app/outputs anomaly-detection
+```
+
+Results will be in:
+- `outputs/anomalies.csv` – flagged anomalies with scores
+- `outputs/fig_amount_time.png` – time-series visualization
+- `outputs/fig_amount_hist.png` – distribution histogram
+
+See [Docker Deployment](#docker-deployment) for more options.
+
+---
+
 ## Setup
 ```bash
 python -m venv .venv
@@ -86,3 +108,81 @@ Transactions are generally stable, but occasional spikes (extreme purchases or e
 | customer_id | customer identifier              |
 | category    | product category                 |
 | amount      | transaction amount (float)       |
+
+---
+
+## Docker Deployment
+
+The project includes full Docker support for reproducible execution without local Python setup.
+
+### Available Commands
+
+```bash
+# 1. One-click build and run (recommended)
+docker compose up --build
+
+# 2. Build image only
+docker build -t anomaly-detection .
+
+# 3. Run with default settings
+docker run -v ./data:/app/data -v ./outputs:/app/outputs anomaly-detection
+
+# 4. Run with custom parameters (environment variables)
+docker run \
+  -v ./data:/app/data \
+  -v ./outputs:/app/outputs \
+  -e START_DATE=2024-01-01 \
+  -e END_DATE=2024-06-30 \
+  -e N_CUSTOMERS=1000 \
+  -e CONTAMINATION=0.05 \
+  anomaly-detection
+
+# 5. Skip data generation (use existing transactions.csv)
+docker run \
+  -v ./data:/app/data \
+  -v ./outputs:/app/outputs \
+  -e GENERATE_DATA=false \
+  anomaly-detection
+
+# 6. Run custom command (e.g., only detect anomalies)
+docker run \
+  -v ./data:/app/data \
+  -v ./outputs:/app/outputs \
+  --entrypoint python \
+  anomaly-detection \
+  src/detect_anomalies.py --input /app/data/transactions.csv --outdir /app/outputs --contamination 0.02
+```
+
+### Configuration Options
+
+| Environment Variable | Default | Description |
+|----------------------|---------|-------------|
+| `GENERATE_DATA` | `true` | Set to `false` to skip data generation (use existing file) |
+| `START_DATE` | `2023-01-01` | Start date for synthetic data |
+| `END_DATE` | `2024-12-31` | End date for synthetic data |
+| `SEED` | `42` | Random seed for reproducibility |
+| `N_CUSTOMERS` | `500` | Number of unique customers |
+| `CONTAMINATION` | `0.02` | Expected anomaly rate (0.01-0.1) |
+
+### Volumes
+
+- `/app/data` - Input directory (contains/generates `transactions.csv`)
+- `/app/outputs` - Output directory (contains reports and figures)
+
+### Using Docker Compose
+
+Edit `docker-compose.yml` to customize environment variables, then run:
+
+```bash
+# Start pipeline
+docker compose up
+
+# Force rebuild and start
+docker compose up --build
+
+# Run in background
+docker compose up -d
+
+# View logs
+docker compose logs -f
+```

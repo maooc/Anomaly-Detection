@@ -1,0 +1,48 @@
+# Python 字节码和缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+PYMETHONPATH
+.env
+.venv
+env/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+
+# 虚拟环境和 IDE 文件
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 数据和输出目录（通过 volume 挂载，不打包到镜像）
+data/*.csv
+outputs/
+
+# Git 和其他版本控制
+.git/
+.gitignore
+*.gitkeep
+
+# 日志
+*.log
