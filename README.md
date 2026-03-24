@@ -32,6 +32,8 @@ anomaly-detection/
 ---
 
 ## Setup
+
+### Option 1: Local Environment
 ```bash
 python -m venv .venv
 # Windows:
@@ -40,6 +42,111 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+### Option 2: Docker (Recommended)
+
+**Prerequisites:** Docker and Docker Compose installed.
+
+#### Quick Start
+
+```bash
+docker compose up --build
+```
+
+This will:
+1. Build the Docker image
+2. Generate synthetic transaction data
+3. Run anomaly detection
+4. Save outputs to `./outputs/` directory
+
+#### Available Commands
+
+```bash
+# Run full pipeline (generate + detect)
+docker compose up
+
+# Run full pipeline (alternative)
+docker compose run anomaly-detection all
+
+# Generate data only
+docker compose run anomaly-detection generate
+
+# Run detection only (requires existing data/transactions.csv)
+docker compose run anomaly-detection detect
+
+# Show help
+docker compose run anomaly-detection help
+```
+
+#### Environment Variables
+
+Configure data generation and detection parameters via environment variables:
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `GEN_START` | Data start date | `2023-01-01` |
+| `GEN_END` | Data end date | `2024-12-31` |
+| `GEN_SEED` | Random seed for reproducibility | `42` |
+| `GEN_N_CUSTOMERS` | Number of customers | `500` |
+| `DETECT_CONTAMINATION` | Anomaly contamination rate | `0.02` |
+
+**Usage Examples:**
+
+```bash
+# Custom date range
+GEN_START=2024-01-01 GEN_END=2024-06-30 docker compose up
+
+# More customers, higher contamination rate
+GEN_N_CUSTOMERS=1000 DETECT_CONTAMINATION=0.05 docker compose up
+
+# Using .env file (create .env in project root)
+echo "GEN_START=2024-01-01" > .env
+echo "GEN_END=2024-12-31" >> .env
+docker compose up
+```
+
+#### Volume Mounts
+
+| Host Path | Container Path | Purpose |
+|-----------|----------------|---------|
+| `./data` | `/app/data` | Input data directory |
+| `./outputs` | `/app/outputs` | Output results directory |
+
+#### Advanced Usage
+
+```bash
+# Build image only (no run)
+docker build -t anomaly-detection .
+
+# Run with custom parameters via docker run
+docker run --rm \
+  -v $(pwd)/data:/app/data \
+  -v $(pwd)/outputs:/app/outputs \
+  -e GEN_START=2024-01-01 \
+  -e GEN_END=2024-06-30 \
+  -e GEN_N_CUSTOMERS=1000 \
+  anomaly-detection all
+
+# Use existing data file for detection only
+docker run --rm \
+  -v $(pwd)/data:/app/data \
+  -v $(pwd)/outputs:/app/outputs \
+  -e TRANSACTIONS_FILE=/app/data/transactions.csv \
+  anomaly-detection detect
+
+# Execute custom Python command
+docker run --rm \
+  -v $(pwd)/data:/app/data \
+  anomaly-detection python data/generate_transactions.py \
+  --start 2024-01-01 --end 2024-06-30 --out /app/data/custom.csv
+```
+
+#### Output Files
+
+After running, check `./outputs/` directory:
+- `anomalies.csv` – Flagged rows with anomaly scores & model votes
+- `fig_amount_time.png` – Transaction amounts over time
+- `fig_amount_hist.png` – Amount distribution histogram
 
 ---
 
