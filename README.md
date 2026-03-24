@@ -20,6 +20,10 @@ anomaly-detection/
 ├─ README.md
 ├─ LICENSE
 ├─ requirements.txt
+├─ Dockerfile
+├─ docker-compose.yml
+├─ docker-entrypoint.sh
+├─ .dockerignore
 ├─ data/
 │  └─ generate_transactions.py
 ├─ src/
@@ -75,6 +79,93 @@ Shows most transactions are small (0–300 units). A few very large amounts (tho
 Transactions are generally stable, but occasional spikes (extreme purchases or errors) appear and are flagged as anomalies.
 
 <img width="1920" height="640" alt="fig_amount_time" src="https://github.com/user-attachments/assets/fba4e248-dcf6-4c62-9e96-94d607fa5a88" />
+
+---
+
+## Docker Usage
+
+### Quick Start (Recommended)
+
+使用 Docker Compose 一键构建并运行完整流程：
+
+```bash
+docker-compose up --build
+```
+
+这将自动执行：
+1. 构建 Docker 镜像
+2. 生成合成交易数据
+3. 运行异常检测算法
+4. 输出结果保存到 `./outputs/` 目录
+
+### 手动 Docker 命令
+
+**构建镜像：**
+```bash
+docker build -t anomaly-detection:latest .
+```
+
+**运行完整流程（生成数据 + 异常检测）：**
+```bash
+docker run --rm \
+  -v $(pwd)/data:/app/data \
+  -v $(pwd)/outputs:/app/outputs \
+  anomaly-detection:latest
+```
+
+**仅生成数据：**
+```bash
+docker run --rm \
+  -v $(pwd)/data:/app/data \
+  -v $(pwd)/outputs:/app/outputs \
+  anomaly-detection:latest generate
+```
+
+**仅运行异常检测：**
+```bash
+docker run --rm \
+  -v $(pwd)/data:/app/data \
+  -v $(pwd)/outputs:/app/outputs \
+  anomaly-detection:latest detect
+```
+
+**自定义参数运行：**
+```bash
+docker run --rm \
+  -v $(pwd)/data:/app/data \
+  -v $(pwd)/outputs:/app/outputs \
+  -e DATA_START=2022-01-01 \
+  -e DATA_END=2023-12-31 \
+  -e DATA_SEED=123 \
+  -e DATA_N_CUSTOMERS=1000 \
+  -e CONTAMINATION=0.05 \
+  anomaly-detection:latest
+```
+
+**进入容器交互式 Shell：**
+```bash
+docker run --rm -it \
+  -v $(pwd)/data:/app/data \
+  -v $(pwd)/outputs:/app/outputs \
+  anomaly-detection:latest bash
+```
+
+### 环境变量配置
+
+| 变量名 | 默认值 | 说明 |
+|--------|--------|------|
+| `DATA_START` | 2023-01-01 | 数据生成起始日期 |
+| `DATA_END` | 2024-12-31 | 数据生成结束日期 |
+| `DATA_SEED` | 42 | 随机种子 |
+| `DATA_N_CUSTOMERS` | 500 | 客户数量 |
+| `CONTAMINATION` | 0.02 | 异常比例 |
+| `DATA_FILE` | data/transactions.csv | 输入数据文件路径 |
+| `OUTDIR` | outputs | 输出目录路径 |
+
+### 数据持久化
+
+- `./data/` - 挂载到容器的 `/app/data`，用于存放输入数据和生成的交易数据
+- `./outputs/` - 挂载到容器的 `/app/outputs`，用于存放异常检测结果和可视化图表
 
 ---
 
