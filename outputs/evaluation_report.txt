@@ -1,0 +1,53 @@
+======================================================================
+ANOMALY DETECTION REPORT
+======================================================================
+
+[Data Statistics]
+  Total samples processed: 221383
+  Feature dimensions: 14
+  Features used (14): amount, zscore_7, roll_mean_7, roll_std_7, dayofweek, month, dayofmonth, is_weekend, weekofyear, category_Beauty...
+  Removed duplicates: 3
+  Removed invalid amounts: 0
+
+[Configuration Used]
+  Contamination: 0.02
+  ISO n_estimators: 300
+  LOF n_neighbors: 35
+  Score normalization: robust
+  Vote threshold: 2
+
+[Isolation Forest Evaluation]
+  Silhouette Score: 0.5578
+  Anomalies detected: 4428
+  Normal samples: 216955
+  Anomaly rate: 0.0200
+  Separation ratio: 3.6188
+  Anomaly score mean: 0.0226
+  Normal score mean: -0.0731
+
+[Local Outlier Factor Evaluation]
+  Silhouette Score: 0.2249
+  Anomalies detected: 4053
+  Normal samples: 217330
+  Anomaly rate: 0.0183
+  Separation ratio: 7.0145
+  Anomaly score mean: 1.3169
+  Normal score mean: 1.0232
+
+[Ensemble Results]
+  Vote threshold: 2
+  Silhouette Score: 0.4521
+  Final anomalies: 892
+  Anomaly rate: 0.0040
+  Severity stats:
+    Min: 0.0062
+    Max: 0.8908
+    Mean: 0.1376
+    Std: 0.0609
+    Median: 0.1301
+  Vote distribution:
+    0 votes: 213,753 (normal)
+    1 votes: 6,738 (normal)
+    2 votes: 892 (anomaly)
+
+======================================================================
