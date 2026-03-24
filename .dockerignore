@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+.idea
+.vscode
+*.log
+.DS_Store
+outputs/*
+!outputs/.gitkeep
