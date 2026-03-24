@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  anomaly-detection:
+    build: .
+    image: anomaly-detection:latest
+    volumes:
+      # 挂载数据目录（输入）
+      - ./data:/app/data
+      # 挂载输出目录（输出）
+      - ./outputs:/app/outputs
+    environment:
+      # 运行参数配置
+      - GENERATE_DATA=true
+      - START_DATE=2023-01-01
+      - END_DATE=2024-12-31
+      - SEED=42
+      - N_CUSTOMERS=500
+      - CONTAMINATION=0.02
+    # 可选：运行单独的命令（覆盖默认入口点）
+    # command: python /app/src/detect_anomalies.py --input /app/data/transactions.csv --outdir /app/outputs --contamination 0.02
