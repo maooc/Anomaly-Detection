@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  anomaly-detection:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: anomaly-detection:latest
+    container_name: anomaly-detection
+    environment:
+      - DATA_START=2023-01-01
+      - DATA_END=2024-12-31
+      - DATA_SEED=42
+      - DATA_N_CUSTOMERS=500
+      - CONTAMINATION=0.02
+      - DATA_FILE=data/transactions.csv
+      - OUTDIR=outputs
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    command: all
