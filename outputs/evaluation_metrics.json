@@ -1,0 +1,117 @@
+{
+  "configuration": {
+    "contamination": 0.02,
+    "random_state": 42,
+    "iso_n_estimators": 300,
+    "lof_n_neighbors": 35,
+    "rolling_windows": [
+      7
+    ],
+    "numeric_features": null,
+    "categorical_features": null,
+    "score_normalization": "robust",
+    "vote_threshold": 2,
+    "amount_min_threshold": -1000
+  },
+  "hyperparameter_tuning": {
+    "performed": false,
+    "best_params": null,
+    "best_score": null,
+    "n_configurations_tested": 0
+  },
+  "isolation_forest": {
+    "model_name": "isolation_forest",
+    "silhouette_score": 0.5578222917606576,
+    "distribution_stats": {
+      "threshold": -2.337064486637101e-17,
+      "anomaly_mean": 0.022616456413155607,
+      "anomaly_std": 0.021559920489389584,
+      "normal_mean": -0.07306953557263028,
+      "normal_std": 0.026441136305188268,
+      "separation_ratio": 3.6188305555919107
+    },
+    "threshold_stats": {
+      "p90": -0.03309825424760826,
+      "p95": -0.018856232945189975,
+      "p97": -0.008532738704495446,
+      "p99": 0.015854039849332265
+    },
+    "n_anomalies": 4428,
+    "n_normal": 216955,
+    "anomaly_rate": 0.020001535799948504
+  },
+  "local_outlier_factor": {
+    "model_name": "local_outlier_factor",
+    "silhouette_score": 0.22494775350470542,
+    "distribution_stats": {
+      "threshold": 1.2069203126232186,
+      "anomaly_mean": 1.3169404615444111,
+      "anomaly_std": 0.1505475043097742,
+      "normal_mean": 1.0231945263168298,
+      "normal_std": 0.04187695833102239,
+      "separation_ratio": 7.014500263023514
+    },
+    "threshold_stats": {
+      "p90": 1.0893068224124138,
+      "p95": 1.1353516905506533,
+      "p97": 1.172861184635255,
+      "p99": 1.2698318815758924
+    },
+    "n_anomalies": 4053,
+    "n_normal": 217330,
+    "anomaly_rate": 0.018307638797920345
+  },
+  "ensemble": {
+    "model_name": "ensemble",
+    "vote_threshold": 2,
+    "silhouette_score": 0.4520831726099593,
+    "distribution_stats": {
+      "threshold": 0.29080473977675664,
+      "anomaly_mean": 0.33979522714604743,
+      "anomaly_std": 0.05241107451899397,
+      "normal_mean": 0.13342466408746328,
+      "normal_std": 0.05357942561729174,
+      "separation_ratio": 3.8516755392760684
+    },
+    "threshold_stats": {
+      "p90": 0.21494338156886295,
+      "p95": 0.24666917287766796,
+      "p97": 0.2706871107161363,
+      "p99": 0.3256893192204099
+    },
+    "n_anomalies": 892,
+    "n_normal": 220491,
+    "anomaly_rate": 0.004029216335490982,
+    "severity_stats": {
+      "min": 0.006207792219961256,
+      "max": 0.8907597486567103,
+      "mean": 0.1375523922925351,
+      "std": 0.06085294923541603,
+      "median": 0.1300737304072729
+    }
+  },
+  "training_stats": {
+    "n_samples": 221383,
+    "n_features": 14,
+    "feature_names": [
+      "amount",
+      "zscore_7",
+      "roll_mean_7",
+      "roll_std_7",
+      "dayofweek",
+      "month",
+      "dayofmonth",
+      "is_weekend",
+      "weekofyear",
+      "category_Beauty",
+      "category_Electronics",
+      "category_Grocery",
+      "category_Home",
+      "category_Toys"
+    ],
+    "cleaner_stats": {
+      "removed_duplicates": 3,
+      "removed_invalid_amounts": 0
+    }
+  }
+}
