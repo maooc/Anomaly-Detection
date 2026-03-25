@@ -20,11 +20,22 @@ anomaly-detection/
 ├─ README.md
 ├─ LICENSE
 ├─ requirements.txt
+├─ requirements-test.txt
+├─ pytest.ini
+├─ run_tests.sh
 ├─ data/
 │  └─ generate_transactions.py
 ├─ src/
 │  ├─ detect_anomalies.py
 │  └─ utils.py
+├─ tests/
+│  ├─ conftest.py
+│  ├─ test_utils.py
+│  ├─ test_data_generator.py
+│  ├─ test_detect_anomalies.py
+│  ├─ test_end_to_end.py
+│  └─ fixtures/
+│     └─ tiny_transactions.csv
 └─ outputs/
    └─ figures & reports
 ```
@@ -86,3 +97,57 @@ Transactions are generally stable, but occasional spikes (extreme purchases or e
 | customer_id | customer identifier              |
 | category    | product category                 |
 | amount      | transaction amount (float)       |
+
+---
+
+## Testing
+
+### Install Test Dependencies
+```bash
+pip install -r requirements-test.txt
+```
+
+Or install directly:
+```bash
+pip install pytest pytest-cov
+```
+
+### Run Tests
+**Run all tests:**
+```bash
+pytest tests/ -v
+```
+
+**Run specific test file:**
+```bash
+pytest tests/test_utils.py -v
+pytest tests/test_data_generator.py -v
+pytest tests/test_detect_anomalies.py -v
+pytest tests/test_end_to_end.py -v
+```
+
+**Run with coverage report:**
+```bash
+pytest tests/ --cov=src --cov=data --cov-report=html
+```
+This generates an HTML coverage report in `htmlcov/` directory.
+
+**Run tests matching a pattern:**
+```bash
+pytest tests/ -k "iso" -v
+pytest tests/ -k "lof" -v
+```
+
+### Quick Test Script
+Use the provided shell script for quick local testing:
+```bash
+chmod +x run_tests.sh
+./run_tests.sh
+```
+
+### Test Coverage
+The test suite includes:
+- **Unit Tests**: Test individual functions in `utils.py`, data generation, and detection logic
+- **Integration Tests**: Test the full pipeline from data generation to anomaly detection
+- **Model Tests**: Validate Isolation Forest, LOF, and Z-score algorithm outputs
+- **Edge Cases**: Test with small datasets and single customers
