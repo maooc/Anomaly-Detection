@@ -86,3 +86,113 @@ Transactions are generally stable, but occasional spikes (extreme purchases or e
 | customer_id | customer identifier              |
 | category    | product category                 |
 | amount      | transaction amount (float)       |
+
+---
+
+## Testing
+
+This project includes comprehensive test suites using pytest. Tests cover unit tests for utilities, data generation, anomaly detection algorithms, and end-to-end integration tests.
+
+### Install Test Dependencies
+
+```bash
+# Option 1: Install pytest and pytest-cov directly
+pip install pytest pytest-cov
+
+# Option 2: Install all development dependencies (recommended)
+pip install -e ".[dev]"
+```
+
+### Run Tests with pytest
+
+```bash
+# Run all tests
+pytest
+
+# Run with verbose output
+pytest -v
+
+# Run specific test file
+pytest tests/test_utils.py
+pytest tests/test_data_generator.py
+pytest tests/test_detect_anomalies.py
+pytest tests/test_end_to_end.py
+
+# Run specific test class
+pytest tests/test_utils.py::TestCleanFunction
+
+# Run specific test method
+pytest tests/test_utils.py::TestCleanFunction::test_remove_duplicates_by_tx_id
+
+# Run tests in parallel (requires pytest-xdist)
+pip install pytest-xdist
+pytest -n auto
+```
+
+### Quick Test with run_tests.sh
+
+A convenience script is provided for local testing:
+
+```bash
+# Make the script executable (first time only)
+chmod +x run_tests.sh
+
+# Run all tests
+./run_tests.sh
+
+# Run with coverage report
+./run_tests.sh --coverage
+
+# Run with verbose output
+./run_tests.sh --verbose
+
+# Run including slow tests
+./run_tests.sh --slow
+
+# Run tests in parallel
+./run_tests.sh --parallel
+```
+
+### Generate Coverage Reports
+
+```bash
+# Terminal coverage report
+pytest --cov=src --cov=data --cov-report=term-missing
+
+# HTML coverage report (view in browser)
+pytest --cov=src --cov=data --cov-report=html
+open htmlcov/index.html  # macOS
+# or
+start htmlcov/index.html  # Windows
+
+# XML coverage report (for CI/CD)
+pytest --cov=src --cov=data --cov-report=xml
+
+# Combined report using the script
+./run_tests.sh --coverage
+```
+
+### Test Structure
+
+```
+tests/
+├── conftest.py              # pytest fixtures and configuration
+├── test_utils.py            # Unit tests for utility functions
+├── test_data_generator.py   # Tests for synthetic data generation
+├── test_detect_anomalies.py # Tests for anomaly detection algorithms
+├── test_end_to_end.py       # Integration and CLI tests
+└── fixtures/                # Test data files
+    ├── tiny_transactions.csv
+    ├── known_anomalies.csv
+    └── sample_transactions.csv
+```
+
+### Test Markers
+
+| Marker | Description | Command |
+|--------|-------------|---------|
+| `unit` | Unit tests | `pytest -m unit` |
+| `integration` | Integration tests | `pytest -m integration` |
+| `slow` | Slow-running tests | `pytest -m slow` |
+
+Exclude slow tests: `pytest -m "not slow"`
