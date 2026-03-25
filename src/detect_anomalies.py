@@ -2,6 +2,10 @@ import argparse
 import os
 import numpy as np
 import pandas as pd
+
+# Set non-interactive backend for matplotlib to avoid GUI issues
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import LocalOutlierFactor

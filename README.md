@@ -78,6 +78,66 @@ Transactions are generally stable, but occasional spikes (extreme purchases or e
 
 ---
 
+## Testing
+
+The project includes a comprehensive test suite to ensure code quality and correctness.
+
+### Install Test Dependencies
+
+```bash
+pip install -r requirements.txt
+pip install pytest pytest-cov
+```
+
+### Run Tests
+
+#### Quick Start (using the helper script)
+```bash
+chmod +x run_tests.sh
+./run_tests.sh
+```
+
+#### Manual Test Execution
+
+```bash
+# Run all tests
+pytest tests/ -v
+
+# Run unit tests only
+pytest tests/ -v -k "not integration and not end_to_end"
+
+# Run integration tests only
+pytest tests/ -v -k "integration"
+
+# Run end-to-end tests only
+pytest tests/ -v -k "end_to_end"
+```
+
+### Coverage Report
+
+```bash
+# Terminal coverage report
+pytest tests/ -v --cov=src --cov=data --cov-report=term-missing
+
+# HTML coverage report (view in browser at htmlcov/index.html
+pytest tests/ -v --cov=src --cov=data --cov-report=html:htmlcov
+```
+
+### Test Structure
+
+```
+tests/
+├── conftest.py              # pytest fixtures and configuration
+├── fixtures/
+│   └── tiny_transactions.csv # Small test dataset for quick testing
+├── test_utils.py            # Unit tests for utility functions
+├── test_data_generator.py   # Unit tests for data generation
+├── test_detect_anomalies.py # Unit tests for anomaly detection
+└── test_end_to_end.py       # End-to-end integration tests
+```
+
+---
+
 ## Data Schema
 | column      | description                      |
 |-------------|----------------------------------|
